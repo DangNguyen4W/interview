@@ -1,9 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { startTransition, useDeferredValue, useMemo, useState, useSyncExternalStore } from "react";
+import { startTransition, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { ChevronLeft, ChevronRight, Menu, Square, Volume2 } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import type { QuestionEntry } from "@/lib/hr-screening";
+import { cn } from "@/lib/utils";
 
 type ViewMode = "all" | "english" | "vietnamese" | "notes";
 
@@ -35,10 +53,11 @@ function getCompletedSnapshot() {
 export function QuestionsReview({ questions }: QuestionsReviewProps) {
   const [query, setQuery] = useState("");
   const [viewMode, setViewMode] = useState<ViewMode>("all");
-  const [expandedSlug, setExpandedSlug] = useState<string>(questions[0]?.slug ?? "");
+  const [selectedSlug, setSelectedSlug] = useState<string>(questions[0]?.slug ?? "");
   const [menuOpen, setMenuOpen] = useState(false);
-  const deferredQuery = useDeferredValue(query);
+  const [isSpeaking, setIsSpeaking] = useState(false);
   const completedRaw = useSyncExternalStore(subscribeToCompleted, getCompletedSnapshot, () => EMPTY_COMPLETED_RAW);
+
   const completed = useMemo(() => {
     try {
       const parsed = JSON.parse(completedRaw);
@@ -53,7 +72,7 @@ export function QuestionsReview({ questions }: QuestionsReviewProps) {
   }, [completedRaw]);
 
   const filteredQuestions = useMemo(() => {
-    const normalized = deferredQuery.trim().toLowerCase();
+    const normalized = query.trim().toLowerCase();
 
     if (!normalized) {
       return questions;
@@ -71,9 +90,15 @@ export function QuestionsReview({ questions }: QuestionsReviewProps) {
 
       return haystack.includes(normalized);
     });
-  }, [deferredQuery, questions]);
+  }, [query, questions]);
 
+  const selectedQuestion = filteredQuestions.find((question) => question.slug === selectedSlug) ?? filteredQuestions[0] ?? null;
+  const selectedIndex = selectedQuestion ? filteredQuestions.findIndex((question) => question.slug === selectedQuestion.slug) : -1;
+  const previousQuestion = selectedIndex > 0 ? filteredQuestions[selectedIndex - 1] : null;
+  const nextQuestion =
+    selectedIndex >= 0 && selectedIndex < filteredQuestions.length - 1 ? filteredQuestions[selectedIndex + 1] : null;
   const completionRate = questions.length === 0 ? 0 : Math.round((completed.length / questions.length) * 100);
+  const isSpeechSupported = typeof window !== "undefined" && "speechSynthesis" in window;
 
   function toggleCompleted(slug: string) {
     startTransition(() => {
@@ -86,136 +111,276 @@ export function QuestionsReview({ questions }: QuestionsReviewProps) {
     });
   }
 
-  const expandedQuestion = filteredQuestions.find((question) => question.slug === expandedSlug) ?? filteredQuestions[0] ?? null;
+  function selectQuestion(slug: string) {
+    setSelectedSlug(slug);
+    setMenuOpen(false);
+  }
+
+  function getSpeechText(question: QuestionEntry) {
+    if (viewMode === "english") {
+      return question.answerEn;
+    }
+
+    if (viewMode === "vietnamese") {
+      return question.answerVi;
+    }
+
+    if (viewMode === "notes") {
+      return question.notes.map((note) => note.text).join(". ");
+    }
+
+    return [question.question, question.answerEn, question.answerVi].filter(Boolean).join(". ");
+  }
+
+  function handleSpeak() {
+    if (!selectedQuestion || !isSpeechSupported) {
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(getSpeechText(selectedQuestion));
+    utterance.lang = viewMode === "vietnamese" ? "vi-VN" : "en-US";
+    utterance.rate = 0.95;
+    utterance.onend = () => setIsSpeaking(false);
+    utterance.onerror = () => setIsSpeaking(false);
+
+    setIsSpeaking(true);
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function handleStopSpeaking() {
+    if (!isSpeechSupported) {
+      return;
+    }
+
+    window.speechSynthesis.cancel();
+    setIsSpeaking(false);
+  }
+
+  useEffect(() => {
+    return () => {
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (isSpeaking) {
+      handleStopSpeaking();
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedSlug, viewMode]);
 
   return (
-    <div className="shell with-sidebar">
-      <aside className={menuOpen ? "sidebar open" : "sidebar"}>
-        <div className={menuOpen ? "sidebar-panel sidebar-list-panel open" : "sidebar-panel sidebar-list-panel"}>
-          <label className="search">
-            <span>Search</span>
-            <input
-              type="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search by question or answer"
+    <div className="mx-auto flex min-h-screen w-full max-w-3xl flex-col gap-3 px-3 py-3 sm:px-4">
+      <div className="sticky top-3 z-20 rounded-3xl border border-black/8 bg-white/85 p-2 shadow-[0_18px_40px_rgba(58,38,22,0.08)] backdrop-blur">
+        <div className="flex items-center gap-2">
+          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+            <SheetTrigger
+              render={
+                <Button variant="outline" size="icon-sm" className="shrink-0 rounded-full">
+                  <Menu className="size-4" />
+                  <span className="sr-only">Open questions</span>
+                </Button>
+              }
             />
-          </label>
+            <SheetContent side="left" className="w-[88vw] max-w-sm">
+              <SheetHeader className="border-b">
+                <SheetTitle>Questions</SheetTitle>
+              </SheetHeader>
+              <div className="flex h-full min-h-0 flex-col p-4">
+                <label className="mb-3 flex flex-col gap-2">
+                  <span className="text-xs font-medium uppercase tracking-[0.16em] text-muted-foreground">Search</span>
+                  <input
+                    type="search"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    placeholder="Find a question"
+                    className="h-10 rounded-xl border border-border bg-background px-3 text-sm outline-none ring-0 transition focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/30"
+                  />
+                </label>
 
-          <nav className="sidebar-nav" aria-label="Question navigation">
-            {filteredQuestions.map((question) => {
-              const isActive = expandedSlug === question.slug;
-              const isCompleted = completed.includes(question.slug);
+                <div className="mb-3 flex items-center justify-between text-xs text-muted-foreground">
+                  <span>{filteredQuestions.length} questions</span>
+                  <span>{completionRate}% reviewed</span>
+                </div>
 
-              return (
-                <button
-                  key={question.slug}
-                  type="button"
-                  className={isActive ? "sidebar-link active" : "sidebar-link"}
-                  onClick={() => {
-                    setExpandedSlug(question.slug);
-                    setMenuOpen(false);
-                  }}
-                >
-                  <span className="sidebar-link-index">{question.id}</span>
-                  <span className="sidebar-link-text">{question.question}</span>
-                  {isCompleted ? <span className="sidebar-link-state">Done</span> : null}
-                </button>
-              );
-            })}
-          </nav>
-        </div>
-      </aside>
+                <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pr-1">
+                  {filteredQuestions.map((question) => {
+                    const active = selectedQuestion?.slug === question.slug;
+                    const done = completed.includes(question.slug);
 
-      <main className="content-column">
-        <section className="toolbar">
-          <div className="toolbar-topbar">
-            <button type="button" className="menu-toggle" onClick={() => setMenuOpen((current) => !current)}>
-              {menuOpen ? "Close Questions" : "Questions"}
-            </button>
-            <div className="toolbar-stats">
+                    return (
+                      <button
+                        key={question.slug}
+                        type="button"
+                        onClick={() => selectQuestion(question.slug)}
+                        className={cn(
+                          "flex items-start gap-3 rounded-2xl border px-3 py-3 text-left transition",
+                          active ? "border-primary/25 bg-primary/6" : "border-border bg-background hover:bg-muted/60"
+                        )}
+                      >
+                        <span className="mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-muted text-xs text-muted-foreground">
+                          {question.id}
+                        </span>
+                        <span className="min-w-0 flex-1 text-sm leading-5">{question.question}</span>
+                        {done ? <span className="text-[11px] text-emerald-700">Done</span> : null}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
+
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center justify-between gap-2">
+              <p className="truncate text-sm font-medium">
+                {selectedQuestion ? `Question ${selectedQuestion.id}` : "No question"}
+              </p>
+              <p className="shrink-0 text-xs text-muted-foreground">
+                {selectedIndex >= 0 ? selectedIndex + 1 : 0}/{filteredQuestions.length}
+              </p>
+            </div>
+            <div className="mt-1 flex items-center gap-2 text-[11px] text-muted-foreground">
               <span>{questions.length} total</span>
               <span>{completed.length} reviewed</span>
               <span>{completionRate}% progress</span>
             </div>
           </div>
 
-          <div className="view-modes" aria-label="Answer view">
-            {[
-              ["all", "All"],
-              ["english", "English"],
-              ["vietnamese", "Vietnamese"],
-              ["notes", "Notes"],
-            ].map(([value, label]) => (
-              <button
-                key={value}
-                type="button"
-                className={viewMode === value ? "active" : ""}
-                onClick={() => setViewMode(value as ViewMode)}
-              >
-                {label}
-              </button>
-            ))}
+          <div className="flex items-center gap-1">
+            <Button
+              variant="outline"
+              size="icon-sm"
+              className="rounded-full"
+              disabled={!selectedQuestion || !isSpeechSupported}
+              onClick={isSpeaking ? handleStopSpeaking : handleSpeak}
+            >
+              {isSpeaking ? <Square className="size-4" /> : <Volume2 className="size-4" />}
+              <span className="sr-only">{isSpeaking ? "Stop speaking" : "Speak current answer"}</span>
+            </Button>
+            <Button
+              variant="outline"
+              size="icon-sm"
+              className="rounded-full"
+              disabled={!previousQuestion}
+              onClick={() => previousQuestion && setSelectedSlug(previousQuestion.slug)}
+            >
+              <ChevronLeft className="size-4" />
+              <span className="sr-only">Previous question</span>
+            </Button>
+            <Button
+              variant="outline"
+              size="icon-sm"
+              className="rounded-full"
+              disabled={!nextQuestion}
+              onClick={() => nextQuestion && setSelectedSlug(nextQuestion.slug)}
+            >
+              <ChevronRight className="size-4" />
+              <span className="sr-only">Next question</span>
+            </Button>
           </div>
-        </section>
+        </div>
 
-        <section className="questions-list">
-          {expandedQuestion ? (
-            <article className="question-card expanded">
-              <div className="question-header static">
-                <div>
-                  <p className="question-order">Question {expandedQuestion.id}</p>
-                  <h2>{expandedQuestion.question}</h2>
-                </div>
-                <span className={completed.includes(expandedQuestion.slug) ? "status done" : "status"}>
-                  {completed.includes(expandedQuestion.slug) ? "Done" : "Open"}
-                </span>
-              </div>
+        <div className="mt-2">
+          <Select value={viewMode} onValueChange={(value) => setViewMode(value as ViewMode)}>
+            <SelectTrigger className="h-9 w-full rounded-xl bg-background">
+              <SelectValue placeholder="Show answers" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectGroup>
+                <SelectItem value="all">Show: All</SelectItem>
+                <SelectItem value="english">Show: English</SelectItem>
+                <SelectItem value="vietnamese">Show: Vietnamese</SelectItem>
+                <SelectItem value="notes">Show: Notes</SelectItem>
+              </SelectGroup>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
 
-              <div className="question-body">
-                {(viewMode === "all" || viewMode === "english") && (
-                  <section>
-                    <p className="section-label">English answer</p>
-                    <p>{expandedQuestion.answerEn}</p>
-                  </section>
-                )}
-
-                {(viewMode === "all" || viewMode === "vietnamese") && (
-                  <section>
-                    <p className="section-label">Bản tiếng Việt</p>
-                    <p>{expandedQuestion.answerVi}</p>
-                  </section>
-                )}
-
-                {(viewMode === "all" || viewMode === "notes") && expandedQuestion.notes.length > 0 && (
-                  <section>
-                    <p className="section-label">Quick notes</p>
-                    <ul className="notes-list">
-                      {expandedQuestion.notes.map((note, index) => (
-                        <li key={`${expandedQuestion.slug}-${index}`} style={{ marginLeft: `${note.level}rem` }}>
-                          {note.text}
-                        </li>
-                      ))}
-                    </ul>
-                  </section>
-                )}
-
-                <div className="card-actions">
-                  <button type="button" className="secondary" onClick={() => toggleCompleted(expandedQuestion.slug)}>
-                    {completed.includes(expandedQuestion.slug) ? "Mark as not reviewed" : "Mark as reviewed"}
-                  </button>
-                  <Link href={`/question/${expandedQuestion.slug}`}>Focus view</Link>
-                </div>
-              </div>
-            </article>
-          ) : (
-            <div className="empty-state">
-              <p>No matching questions.</p>
-              <span>Try another keyword or clear the search.</span>
+      {selectedQuestion ? (
+        <article className="rounded-[1.75rem] border border-black/8 bg-white/80 p-4 shadow-[0_18px_40px_rgba(58,38,22,0.08)] backdrop-blur sm:p-5">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Question {selectedQuestion.id}</p>
+              <h1 className="mt-1 text-2xl font-semibold leading-tight tracking-tight sm:text-3xl">
+                {selectedQuestion.question}
+              </h1>
             </div>
-          )}
-        </section>
-      </main>
+
+            <Button
+              variant={completed.includes(selectedQuestion.slug) ? "secondary" : "outline"}
+              size="sm"
+              className="shrink-0"
+              onClick={() => toggleCompleted(selectedQuestion.slug)}
+            >
+              {completed.includes(selectedQuestion.slug) ? "Reviewed" : "Mark"}
+            </Button>
+          </div>
+
+          <div className="mt-5 flex flex-col gap-5">
+            {(viewMode === "all" || viewMode === "english") && (
+              <section className="space-y-2">
+                <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">English Answer</p>
+                <p className="text-base leading-8 text-foreground/90">{selectedQuestion.answerEn}</p>
+              </section>
+            )}
+
+            {(viewMode === "all" || viewMode === "vietnamese") && (
+              <section className="space-y-2">
+                <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Bản Tiếng Việt</p>
+                <p className="text-base leading-8 text-foreground/90">{selectedQuestion.answerVi}</p>
+              </section>
+            )}
+
+            {(viewMode === "all" || viewMode === "notes") && selectedQuestion.notes.length > 0 && (
+              <section className="space-y-2">
+                <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Quick Notes</p>
+                <ul className="space-y-2 pl-5 text-base leading-7 text-foreground/85">
+                  {selectedQuestion.notes.map((note, index) => (
+                    <li key={`${selectedQuestion.slug}-${index}`} style={{ marginLeft: `${note.level}rem` }}>
+                      {note.text}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </div>
+
+          <div className="mt-6 flex flex-wrap gap-2">
+            <Link
+              href={`/question/${selectedQuestion.slug}`}
+              className="inline-flex h-7 items-center justify-center rounded-[min(var(--radius-md),12px)] border border-input bg-background px-2.5 text-[0.8rem] transition-colors hover:bg-muted"
+            >
+              Focus View
+            </Link>
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={!previousQuestion}
+              onClick={() => previousQuestion && setSelectedSlug(previousQuestion.slug)}
+            >
+              Previous
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={!nextQuestion}
+              onClick={() => nextQuestion && setSelectedSlug(nextQuestion.slug)}
+            >
+              Next
+            </Button>
+          </div>
+        </article>
+      ) : (
+        <div className="rounded-[1.75rem] border border-dashed border-border bg-white/70 p-6 text-center text-sm text-muted-foreground">
+          No matching questions. Adjust the search and try again.
+        </div>
+      )}
     </div>
   );
 }
