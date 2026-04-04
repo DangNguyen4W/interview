@@ -56,6 +56,8 @@ export function QuestionsReview({ questions }: QuestionsReviewProps) {
   const [selectedSlug, setSelectedSlug] = useState<string>(questions[0]?.slug ?? "");
   const [menuOpen, setMenuOpen] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [speechError, setSpeechError] = useState<string>("");
+  const [availableVoices, setAvailableVoices] = useState<SpeechSynthesisVoice[]>([]);
   const completedRaw = useSyncExternalStore(subscribeToCompleted, getCompletedSnapshot, () => EMPTY_COMPLETED_RAW);
 
   const completed = useMemo(() => {
@@ -99,6 +101,10 @@ export function QuestionsReview({ questions }: QuestionsReviewProps) {
     selectedIndex >= 0 && selectedIndex < filteredQuestions.length - 1 ? filteredQuestions[selectedIndex + 1] : null;
   const completionRate = questions.length === 0 ? 0 : Math.round((completed.length / questions.length) * 100);
   const isSpeechSupported = typeof window !== "undefined" && "speechSynthesis" in window;
+  const englishVoice =
+    availableVoices.find((voice) => voice.lang.toLowerCase().startsWith("en-us")) ??
+    availableVoices.find((voice) => voice.lang.toLowerCase().startsWith("en")) ??
+    null;
 
   function toggleCompleted(slug: string) {
     startTransition(() => {
@@ -117,35 +123,46 @@ export function QuestionsReview({ questions }: QuestionsReviewProps) {
   }
 
   function getSpeechText(question: QuestionEntry) {
-    if (viewMode === "english") {
-      return question.answerEn;
-    }
-
-    if (viewMode === "vietnamese") {
-      return question.answerVi;
-    }
-
-    if (viewMode === "notes") {
-      return question.notes.map((note) => note.text).join(". ");
-    }
-
-    return [question.question, question.answerEn, question.answerVi].filter(Boolean).join(". ");
+    return question.answerEn;
   }
 
   function handleSpeak() {
     if (!selectedQuestion || !isSpeechSupported) {
+      setSpeechError("Speech is not supported in this browser.");
+      return;
+    }
+
+    const text = getSpeechText(selectedQuestion).trim();
+
+    if (!text) {
+      setSpeechError("There is no English answer to read.");
       return;
     }
 
     window.speechSynthesis.cancel();
 
-    const utterance = new SpeechSynthesisUtterance(getSpeechText(selectedQuestion));
-    utterance.lang = viewMode === "vietnamese" ? "vi-VN" : "en-US";
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = "en-US";
     utterance.rate = 0.95;
-    utterance.onend = () => setIsSpeaking(false);
-    utterance.onerror = () => setIsSpeaking(false);
+    utterance.volume = 1;
+    utterance.pitch = 1;
 
-    setIsSpeaking(true);
+    if (englishVoice) {
+      utterance.voice = englishVoice;
+    }
+
+    utterance.onstart = () => {
+      setSpeechError("");
+      setIsSpeaking(true);
+    };
+    utterance.onend = () => setIsSpeaking(false);
+    utterance.onerror = () => {
+      setIsSpeaking(false);
+      setSpeechError("The browser could not play speech for this answer.");
+    };
+
+    setSpeechError("");
+    window.speechSynthesis.resume();
     window.speechSynthesis.speak(utterance);
   }
 
@@ -159,6 +176,23 @@ export function QuestionsReview({ questions }: QuestionsReviewProps) {
   }
 
   useEffect(() => {
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+      return;
+    }
+
+    const loadVoices = () => {
+      setAvailableVoices(window.speechSynthesis.getVoices());
+    };
+
+    loadVoices();
+    window.speechSynthesis.addEventListener("voiceschanged", loadVoices);
+
+    return () => {
+      window.speechSynthesis.removeEventListener("voiceschanged", loadVoices);
+    };
+  }, []);
+
+  useEffect(() => {
     return () => {
       if (typeof window !== "undefined" && "speechSynthesis" in window) {
         window.speechSynthesis.cancel();
@@ -170,8 +204,9 @@ export function QuestionsReview({ questions }: QuestionsReviewProps) {
     if (isSpeaking) {
       handleStopSpeaking();
     }
+    setSpeechError("");
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedSlug, viewMode]);
+  }, [selectedSlug]);
 
   return (
     <div className="mx-auto flex min-h-screen w-full max-w-3xl flex-col gap-3 px-3 py-3 sm:px-4">
@@ -256,16 +291,6 @@ export function QuestionsReview({ questions }: QuestionsReviewProps) {
               variant="outline"
               size="icon-sm"
               className="rounded-full"
-              disabled={!selectedQuestion || !isSpeechSupported}
-              onClick={isSpeaking ? handleStopSpeaking : handleSpeak}
-            >
-              {isSpeaking ? <Square className="size-4" /> : <Volume2 className="size-4" />}
-              <span className="sr-only">{isSpeaking ? "Stop speaking" : "Speak current answer"}</span>
-            </Button>
-            <Button
-              variant="outline"
-              size="icon-sm"
-              className="rounded-full"
               disabled={!previousQuestion}
               onClick={() => previousQuestion && setSelectedSlug(previousQuestion.slug)}
             >
@@ -323,6 +348,31 @@ export function QuestionsReview({ questions }: QuestionsReviewProps) {
           </div>
 
           <div className="mt-5 flex flex-col gap-5">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Playback</p>
+              <Button
+                variant="outline"
+                size="sm"
+                className="shrink-0"
+                disabled={!selectedQuestion || !isSpeechSupported}
+                onClick={isSpeaking ? handleStopSpeaking : handleSpeak}
+              >
+                {isSpeaking ? <Square className="size-4" /> : <Volume2 className="size-4" />}
+                {isSpeaking ? "Stop English" : "Speak English"}
+              </Button>
+            </div>
+            {!isSpeechSupported ? (
+              <p className="text-sm text-amber-700">This browser does not support speech synthesis.</p>
+            ) : speechError ? (
+              <p className="text-sm text-destructive">{speechError}</p>
+            ) : availableVoices.length === 0 ? (
+              <p className="text-sm text-muted-foreground">Loading browser voices...</p>
+            ) : (
+              <p className="text-sm text-muted-foreground">
+                Voice: {englishVoice ? `${englishVoice.name} (${englishVoice.lang})` : "Default browser English voice"}
+              </p>
+            )}
+
             {(viewMode === "all" || viewMode === "english") && (
               <section className="space-y-2">
                 <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">English Answer</p>
