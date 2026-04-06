@@ -4,19 +4,22 @@ What are your strengths?
 
 # Best Answer
 
-I would say my main strengths are in state management, complex UI flows, and realtime frontend systems. I'm comfortable working on products where the frontend has meaningful logic, not just presentation, and I can usually take ownership from structuring the implementation to delivering working features. I also pay a lot of attention to maintainability, because I prefer solutions that remain workable as the product grows.
+I think one of my main strengths is structuring frontend code and data flow in a way that fits the needs and complexity of each project. I also care a lot about maintainability, so I try to keep my code easy to read, maintain, and extend. On top of that, I pay attention to collaboration, so I try to make my work clear enough that other team members can continue it without much friction.
 
 # Bản Tiếng Việt
 
-Em nghĩ điểm mạnh chính của em là state management, các luồng UI phức tạp và các hệ thống frontend realtime. Em khá thoải mái khi làm các sản phẩm mà frontend có logic đáng kể chứ không chỉ là phần hiển thị, và em thường có thể nhận ownership từ việc tổ chức cách triển khai cho tới khi deliver được tính năng chạy thực tế. Em cũng chú ý nhiều đến maintainability, vì em ưu tiên những giải pháp vẫn còn dễ làm việc cùng khi sản phẩm tiếp tục mở rộng.
+Em nghĩ một trong những điểm mạnh chính của em là khả năng tổ chức cấu trúc frontend và data flow sao cho phù hợp với nhu cầu và độ phức tạp của từng dự án. Em cũng rất chú ý tới maintainability, nên em luôn cố gắng để code dễ đọc, dễ bảo trì và dễ mở rộng. Ngoài ra, em cũng để ý tới cách phối hợp trong team, nên em thường cố gắng làm phần việc của mình đủ rõ để người khác có thể tiếp nhận và phát triển tiếp mà không gặp nhiều khó khăn.
 
 # Note Ý Chính
 
 - Điểm mạnh chính:
-  - state management
-  - complex UI flows
-  - realtime frontend systems
-- Thoải mái với frontend có logic thật, không chỉ presentation
-- Có thể ownership từ khâu structure implementation tới delivery
-- Chú ý maintainability
-- Ưu tiên giải pháp vẫn dùng tốt khi sản phẩm lớn lên
+  - tổ chức frontend structure
+  - tổ chức data flow
+  - phù hợp với từng dự án
+- Rất chú ý tới maintainability
+- Code hướng tới:
+  - dễ đọc
+  - dễ bảo trì
+  - dễ mở rộng
+- Có collaboration mindset
+- Làm phần việc đủ rõ để team khác tiếp tục dễ

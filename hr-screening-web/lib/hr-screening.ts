@@ -6,6 +6,8 @@ export type NoteItem = {
   text: string;
 };
 
+export type QuestionCollectionId = "hr-screening" | "fintech-crypto-domain";
+
 export type QuestionEntry = {
   id: number;
   slug: string;
@@ -14,9 +16,42 @@ export type QuestionEntry = {
   answerEn: string;
   answerVi: string;
   notes: NoteItem[];
+  collection: QuestionCollectionId;
+  collectionLabel: string;
 };
 
-const QUESTIONS_DIR = path.join(process.cwd(), "..", "hr-screening");
+export type QuestionCollection = {
+  id: QuestionCollectionId;
+  label: string;
+  description: string;
+  questions: QuestionEntry[];
+};
+
+type CollectionConfig = {
+  id: QuestionCollectionId;
+  label: string;
+  description: string;
+  dirName: string;
+};
+
+const COLLECTIONS: CollectionConfig[] = [
+  {
+    id: "hr-screening",
+    label: "HR Screening",
+    description: "Bo cau hoi HR screening va behavioral.",
+    dirName: "hr-screening",
+  },
+  {
+    id: "fintech-crypto-domain",
+    label: "Fintech/Crypto",
+    description: "Bo cau hoi domain awareness cho frontend fintech/crypto.",
+    dirName: "fintech-crypto-domain",
+  },
+];
+
+function getQuestionsDir(dirName: string) {
+  return path.join(process.cwd(), "..", dirName);
+}
 
 function readSections(content: string): Record<string, string> {
   const headingRegex = /^#\s+(.+)$/gm;
@@ -57,8 +92,18 @@ function parseNoteItems(section = ""): NoteItem[] {
     .filter((item): item is NoteItem => item !== null);
 }
 
-function parseQuestionFile(fileName: string): QuestionEntry {
-  const fullPath = path.join(QUESTIONS_DIR, fileName);
+function pickSection(sections: Record<string, string>, candidates: string[]) {
+  for (const key of candidates) {
+    if (sections[key]) {
+      return sections[key];
+    }
+  }
+
+  return "";
+}
+
+function parseQuestionFile(config: CollectionConfig, fileName: string): QuestionEntry {
+  const fullPath = path.join(getQuestionsDir(config.dirName), fileName);
   const raw = fs.readFileSync(fullPath, "utf8");
   const sections = readSections(raw);
   const idMatch = fileName.match(/^(\d+)-/);
@@ -68,28 +113,55 @@ function parseQuestionFile(fileName: string): QuestionEntry {
     id,
     slug: fileName.replace(/\.md$/, ""),
     fileName,
-    question: sections["Question"] ?? "",
-    answerEn: sections["Best Answer"] ?? "",
-    answerVi: sections["Bản Tiếng Việt"] ?? "",
-    notes: parseNoteItems(sections["Note Ý Chính"] ?? ""),
+    question: pickSection(sections, ["Question"]),
+    answerEn: pickSection(sections, ["Best Answer", "English"]),
+    answerVi: pickSection(sections, ["Bản Tiếng Việt", "Tiếng Việt"]),
+    notes: parseNoteItems(pickSection(sections, ["Note Ý Chính"])),
+    collection: config.id,
+    collectionLabel: config.label,
   };
 }
 
-export function getAllQuestions(): QuestionEntry[] {
-  return fs
-    .readdirSync(QUESTIONS_DIR)
+function parseCollection(config: CollectionConfig): QuestionCollection {
+  const questionsDir = getQuestionsDir(config.dirName);
+  const questions = fs
+    .readdirSync(questionsDir)
     .filter((fileName) => /^\d+.*\.md$/.test(fileName))
     .sort((left, right) => left.localeCompare(right, undefined, { numeric: true }))
-    .map(parseQuestionFile);
+    .map((fileName) => parseQuestionFile(config, fileName));
+
+  return {
+    id: config.id,
+    label: config.label,
+    description: config.description,
+    questions,
+  };
 }
 
-export function getQuestionBySlug(slug: string): QuestionEntry | null {
-  const fileName = `${slug}.md`;
-  const fullPath = path.join(QUESTIONS_DIR, fileName);
+export function getAllCollections(): QuestionCollection[] {
+  return COLLECTIONS.map(parseCollection);
+}
 
-  if (!fs.existsSync(fullPath)) {
+export function getCollectionById(collectionId: string): QuestionCollection | null {
+  const config = COLLECTIONS.find((item) => item.id === collectionId);
+
+  if (!config) {
     return null;
   }
 
-  return parseQuestionFile(fileName);
+  return parseCollection(config);
+}
+
+export function getAllQuestions(): QuestionEntry[] {
+  return getAllCollections().flatMap((collection) => collection.questions);
+}
+
+export function getQuestionBySlug(collectionId: string, slug: string): QuestionEntry | null {
+  const collection = getCollectionById(collectionId);
+
+  if (!collection) {
+    return null;
+  }
+
+  return collection.questions.find((question) => question.slug === slug) ?? null;
 }

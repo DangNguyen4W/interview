@@ -4,20 +4,18 @@ How do you work in a remote or distributed team?
 
 # Best Answer
 
-I'm comfortable working in a remote and distributed setup, as long as communication is clear and expectations are well aligned. I try to be reliable in how I communicate progress, raise issues early when something is unclear or blocked, and keep my work visible enough so that collaboration stays smooth. For me, remote work works well when there is trust, ownership, and disciplined communication on both sides.
+I think the most important things in a remote or distributed team are responsibility and clear communication. I always try to stay on schedule, keep the quality of my work stable, and raise issues early if something is blocked. I also try to keep communication clear so the team can stay aligned and work smoothly.
 
 # Bản Tiếng Việt
 
-Em khá thoải mái khi làm việc trong môi trường remote hoặc distributed, miễn là giao tiếp rõ ràng và kỳ vọng được thống nhất tốt. Em cố gắng giữ sự tin cậy trong cách cập nhật tiến độ, chủ động nêu vấn đề sớm khi có điểm chưa rõ hoặc bị chặn, và giữ công việc của mình đủ minh bạch để việc phối hợp diễn ra trơn tru. Với em, remote work hiệu quả khi cả hai phía đều có sự tin tưởng, ownership và giao tiếp có kỷ luật.
+Khi làm việc remote hoặc trong team phân tán, em nghĩ điều quan trọng nhất là trách nhiệm và sự rõ ràng trong giao tiếp. Em luôn cố gắng giữ đúng tiến độ, đảm bảo chất lượng phần việc của mình và báo sớm nếu có vấn đề. Em cũng cố gắng trao đổi đủ rõ để việc phối hợp với team không bị chậm hoặc bị lệch.
 
 # Note Ý Chính
 
-- Thoải mái với remote/distributed setup
-- Điều kiện để làm tốt:
-  - communication rõ
-  - expectation align tốt
-- Cách mình làm:
-  - cập nhật progress đáng tin cậy
-  - raise issue sớm
-  - giữ công việc đủ visible để phối hợp
-- Remote work hiệu quả khi có trust, ownership, disciplined communication
+- Điều quan trọng nhất:
+  - trách nhiệm
+  - giao tiếp rõ ràng
+- Giữ đúng tiến độ
+- Giữ ổn định chất lượng công việc
+- Báo sớm nếu có blocker
+- Giao tiếp đủ rõ để team aligned và phối hợp trơn tru

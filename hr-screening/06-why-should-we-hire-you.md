@@ -4,16 +4,22 @@ Why should we hire you?
 
 # Best Answer
 
-I think I can bring strong value in areas where frontend work goes beyond basic UI implementation. My experience is in building real product interfaces with complex state, realtime behavior, and non-trivial user flows, and in several projects I was the main frontend engineer driving implementation decisions across the application. I believe that combination of hands-on execution, ownership, and product-oriented thinking would allow me to contribute effectively to this role.
+I think you should hire me because I have a solid foundation in frontend work that goes beyond basic UI. I've worked with state management, complex UI flows, realtime data, and in several projects I was the main frontend engineer responsible for both structure and feature delivery. I also pay a lot of attention to reusability and maintainability, including building reusable modules and npm packages that can support multiple projects. Because of that, I believe I can contribute both in day-to-day delivery and in building a frontend that stays workable as the product grows.
 
 # Bản Tiếng Việt
 
-Em nghĩ mình có thể mang lại giá trị tốt ở những bài toán mà frontend không chỉ dừng ở mức triển khai giao diện cơ bản. Kinh nghiệm của em là xây dựng các giao diện sản phẩm thực tế với state phức tạp, hành vi realtime và các luồng người dùng không đơn giản, và trong một số dự án em là frontend engineer chính, chịu trách nhiệm cho nhiều quyết định triển khai trên toàn ứng dụng. Em tin rằng sự kết hợp giữa khả năng thực thi trực tiếp, ownership và tư duy hướng sản phẩm sẽ giúp em đóng góp hiệu quả cho vai trò này.
+Em nghĩ anh/chị nên chọn em vì em có nền tảng khá vững ở những bài toán frontend không chỉ dừng ở UI cơ bản. Em đã làm với state management, các luồng UI phức tạp, dữ liệu realtime và ở nhiều dự án em là frontend engineer chính, chịu trách nhiệm cho cả cấu trúc frontend lẫn việc triển khai tính năng. Em cũng rất chú ý tới tính tái sử dụng và maintainability, bao gồm cả việc xây reusable module và npm package để dùng lại giữa nhiều dự án. Vì vậy, em tin rằng mình có thể đóng góp cả ở việc delivery hằng ngày lẫn xây một nền frontend còn dùng tốt khi sản phẩm lớn dần lên.
 
 # Note Ý Chính
 
-- Có giá trị ở bài toán frontend không đơn giản
-- Mạnh về complex state, realtime, user flows
-- Từng là main frontend engineer ở một số dự án
-- Có hands-on execution, ownership, product thinking
-- Có thể đóng góp thực tế cho role
+- Có nền tảng vững ở frontend không chỉ là UI
+- Đã làm với:
+  - state management
+  - complex UI flows
+  - realtime data
+- Từng là main frontend engineer ở nhiều dự án
+- Chú ý tới:
+  - reusability
+  - maintainability
+  - reusable modules / npm packages
+- Có thể đóng góp cả delivery lẫn nền tảng frontend dài hạn
