@@ -1,9 +1,8 @@
 import { QuestionsReview } from "@/components/questions-review";
-import { getAllQuestions } from "@/lib/hr-screening";
+import { getAllCollections } from "@/lib/hr-screening";
 
 export default function HomePage() {
-  const questions = getAllQuestions();
+  const collections = getAllCollections();
 
-  return <QuestionsReview questions={questions} />;
+  return <QuestionsReview collections={collections} />;
 }
-//

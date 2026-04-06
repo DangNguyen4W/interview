@@ -4,17 +4,20 @@ Are you comfortable working with CET overlap?
 
 # Best Answer
 
-Yes, I understand that overlap is important for collaboration, especially in a distributed team. I'm comfortable aligning my schedule to support the required overlap, as long as expectations are clear and the working rhythm is sustainable. For me, what matters is having enough shared time for effective communication and smooth delivery.
+Yes, I’m comfortable working with CET overlap. I understand that it is important for coordination, communication, and keeping work moving smoothly in a distributed team. As long as the schedule is clear and stable, I can adapt well.
 
 # Bản Tiếng Việt
 
-Dạ có, em hiểu rằng khoảng thời gian overlap là rất quan trọng cho việc phối hợp, đặc biệt trong một team distributed. Em thoải mái với việc điều chỉnh lịch làm việc để đáp ứng khoảng thời gian overlap cần thiết, miễn là kỳ vọng rõ ràng và nhịp làm việc đó có thể duy trì ổn định. Với em, điều quan trọng là có đủ thời gian làm việc chung để giao tiếp hiệu quả và delivery trơn tru.
+Dạ có, em thoải mái với việc làm việc theo CET overlap. Em hiểu đây là phần quan trọng để phối hợp, trao đổi công việc và giữ tiến độ chung trong một team distributed. Miễn là khung giờ đó rõ ràng và ổn định, em có thể thích nghi tốt.
 
 # Note Ý Chính
 
-- Hiểu overlap quan trọng cho collaboration
-- Thoải mái điều chỉnh schedule để đáp ứng overlap
+- Thoải mái với CET overlap
+- Hiểu overlap quan trọng cho:
+  - phối hợp
+  - giao tiếp
+  - giữ tiến độ
 - Điều kiện:
-  - expectation rõ ràng
-  - working rhythm bền vững
-- Mục tiêu là có đủ shared time để communication và delivery hiệu quả
+  - lịch rõ ràng
+  - lịch ổn định
+- Khi rõ và ổn định thì có thể thích nghi tốt

@@ -4,18 +4,18 @@ What kind of work environment do you work best in?
 
 # Best Answer
 
-I work best in an environment where expectations are clear, communication is direct, and team members have real ownership of their work. I value teams that care about technical quality, move with good discipline, and collaborate well across product and engineering. Since I've worked on products that require independent execution, I'm comfortable in environments where people are trusted to deliver while staying aligned through clear communication.
+I work best in an environment where things are clear, from task expectations to communication and team coordination. I also like teams that focus on output quality and shared goals, instead of personal preference. In that kind of environment, I usually work better with others and take more initiative.
 
 # Bản Tiếng Việt
 
-Em làm tốt nhất trong một môi trường mà kỳ vọng rõ ràng, giao tiếp trực tiếp và mỗi thành viên có ownership thực sự với phần việc của mình. Em đánh giá cao những team quan tâm đến chất lượng kỹ thuật, làm việc có kỷ luật và phối hợp tốt giữa sản phẩm với kỹ thuật. Vì em đã từng làm trong các sản phẩm đòi hỏi khả năng tự triển khai khá độc lập, nên em phù hợp với những môi trường nơi mọi người được tin tưởng để deliver, đồng thời vẫn giữ sự đồng bộ thông qua giao tiếp rõ ràng.
+Em làm tốt nhất trong một môi trường mà mọi thứ đủ rõ ràng, từ yêu cầu công việc, cách trao đổi cho tới cách phối hợp trong team. Em cũng thích những team tập trung vào chất lượng đầu ra và mục tiêu chung, thay vì làm việc theo sở thích cá nhân. Với môi trường như vậy, em thường phối hợp tốt hơn và chủ động hơn trong công việc.
 
 # Note Ý Chính
 
-- Kỳ vọng rõ ràng
-- Giao tiếp trực tiếp, minh bạch
-- Mỗi người có ownership thật
-- Team coi trọng technical quality
-- Làm việc có kỷ luật
-- Phù hợp môi trường tin tưởng sự chủ động
-- Giữ alignment qua communication rõ ràng
+- Mọi thứ đủ rõ ràng:
+  - yêu cầu công việc
+  - cách trao đổi
+  - cách phối hợp trong team
+- Team tập trung vào quality và mục tiêu chung
+- Không làm việc theo sở thích cá nhân
+- Với môi trường như vậy mình phối hợp tốt hơn và chủ động hơn

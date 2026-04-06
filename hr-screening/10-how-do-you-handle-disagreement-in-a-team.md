@@ -4,17 +4,18 @@ How do you handle disagreement in a team?
 
 # Best Answer
 
-When there is disagreement, I try to keep the discussion focused on the problem, the trade-offs, and the expected outcome rather than on personal preference. I usually explain my reasoning clearly, listen to the other side, and look for the option that is most practical for the product and the team. If a decision is made, I can align with it and move forward, even if it wasn't my initial preference.
+When there is disagreement in the team, I usually try to understand the other side first, while also explaining my own reasoning clearly. Then I think the team should look at the trade-offs and choose the option that makes the most sense for the product. For me, decisions should be based on what is best for the work, not personal preference. Once a direction is agreed on, I can align and move forward.
 
 # Bản Tiếng Việt
 
-Khi có bất đồng trong team, em cố gắng giữ cuộc trao đổi tập trung vào vấn đề, các trade-off và kết quả mong muốn, thay vì xoay quanh sở thích cá nhân. Em thường trình bày reasoning của mình một cách rõ ràng, lắng nghe phía còn lại và tìm phương án thực tế nhất cho sản phẩm và team. Nếu một quyết định đã được đưa ra, em có thể align với quyết định đó và tiếp tục triển khai, kể cả khi đó không phải lựa chọn ban đầu của em.
+Khi có bất đồng trong team, em thường cố gắng hiểu rõ lý do của phía còn lại, đồng thời cũng nói rõ reasoning của mình. Sau đó em nghĩ cả team nên cùng phân tích trade-off để chọn ra phương án phù hợp nhất. Với em, điều quan trọng là quyết định nên dựa trên điều gì tốt nhất cho công việc và sản phẩm, chứ không phải sở thích cá nhân. Khi đã có quyết định chung, em có thể align và tiếp tục triển khai.
 
 # Note Ý Chính
 
-- Khi có bất đồng, tập trung vào problem và trade-off
-- Không biến thành tranh luận theo preference cá nhân
-- Trình bày reasoning rõ ràng
-- Lắng nghe phía còn lại
-- Chọn phương án thực tế nhất cho product và team
-- Nếu đã có quyết định, có thể align và move forward
+- Khi có bất đồng:
+  - hiểu phía còn lại trước
+  - nói rõ reasoning của mình
+- Cùng phân tích trade-off
+- Chọn phương án tốt nhất cho công việc và sản phẩm
+- Không dựa trên sở thích cá nhân
+- Khi có quyết định chung thì align và move forward

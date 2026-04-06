@@ -4,20 +4,18 @@ Why are you looking for a new opportunity?
 
 # Best Answer
 
-I'm currently working full-time, so I'm selective about additional opportunities. What interests me here is the chance to contribute to a meaningful frontend project with clear scope, solid technical challenges, and a professional working environment. From the details shared, this role seems interesting in that regard.
+After a little over three years in frontend and a good amount of hands-on experience across different products, I feel this is the right time to look for opportunities with a bigger scope and a higher level of ownership. I want to work in roles where I can contribute more deeply on the frontend side and handle more complex problems.
 
 # Bản Tiếng Việt
 
-Hiện tại em vẫn đang làm việc full-time, nên em khá chọn lọc với các cơ hội bổ sung. Điều khiến em quan tâm ở cơ hội này là khả năng được đóng góp vào một dự án frontend có scope rõ ràng, có những thách thức kỹ thuật thực tế và một môi trường làm việc chuyên nghiệp. Dựa trên những thông tin đã được chia sẻ, em thấy vai trò này khá phù hợp ở những điểm đó.
+Sau hơn 3 năm làm frontend và tích lũy được khá nhiều kinh nghiệm thực tế qua nhiều loại sản phẩm khác nhau, em nghĩ đây là thời điểm phù hợp để tìm những cơ hội có scope lớn hơn và đòi hỏi nhiều hơn. Em muốn làm ở những vai trò mà em có thể đóng góp sâu hơn ở phía frontend, có nhiều ownership hơn và xử lý những bài toán phức tạp hơn.
 
 # Note Ý Chính
 
-- Hiện tại vẫn đang làm full-time
-- Không mở rộng cơ hội một cách tùy tiện, mà có chọn lọc
-- Quan tâm cơ hội này vì:
-  - dự án frontend có scope rõ ràng
-  - có technical challenge thật
-  - môi trường làm việc chuyên nghiệp
-- Từ thông tin HR cung cấp, thấy role này phù hợp ở các điểm trên
-- Không nhấn vào tiền
-- Không nói theo hướng muốn nghỉ việc hiện tại để chuyển hẳn
+- Sau hơn 3 năm làm frontend
+- Đã có kinh nghiệm thực tế qua nhiều loại sản phẩm
+- Đây là thời điểm phù hợp để tìm bước tiếp theo
+- Muốn cơ hội có:
+  - scope lớn hơn
+  - ownership nhiều hơn
+  - bài toán phức tạp hơn

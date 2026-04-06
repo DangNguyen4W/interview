@@ -4,18 +4,19 @@ What is one of your weaknesses?
 
 # Best Answer
 
-One thing I've had to improve is being too deep in implementation details for too long, especially when I care a lot about getting the frontend structure right. Over time, I've learned to balance that by aligning earlier on scope and priorities, so I stay focused on what matters most for delivery. I still care a lot about technical quality, but I'm more conscious now about matching the level of detail to the actual business need.
+One weakness I’ve worked on is that I sometimes focus too early on code structure and output quality, which can slow things down at the beginning. Over time, I’ve learned to look more carefully at priority and task importance before deciding how deep to go. I still care a lot about quality, but I’m better now at balancing speed and quality.
 
 # Bản Tiếng Việt
 
-Một điểm em đã phải cải thiện là đôi khi đi quá sâu vào chi tiết triển khai trong thời gian dài, đặc biệt khi em rất quan tâm tới việc tổ chức frontend cho đúng. Theo thời gian, em đã học cách cân bằng điều đó bằng cách thống nhất sớm hơn về scope và mức độ ưu tiên, để giữ sự tập trung vào những gì thực sự quan trọng cho việc delivery. Em vẫn rất quan tâm đến chất lượng kỹ thuật, nhưng hiện tại em ý thức rõ hơn về việc phải cân đối mức độ chi tiết với nhu cầu thực tế của bài toán.
+Một điểm yếu của em là đôi khi em chú trọng quá sớm vào việc tổ chức code và chất lượng đầu ra, nên có lúc ảnh hưởng tới tốc độ ở giai đoạn đầu. Sau đó em nhận ra điều đó và bắt đầu cân nhắc kỹ hơn về độ ưu tiên và mức độ quan trọng của từng task. Hiện tại em vẫn giữ tiêu chuẩn về chất lượng, nhưng em cân bằng tốt hơn giữa speed và quality.
 
 # Note Ý Chính
 
-- Điểm yếu: đôi khi đi quá sâu vào implementation details
-- Lý do: quan tâm technical quality và structure
+- Điểm yếu:
+  - đôi khi chú trọng quá sớm vào code structure và chất lượng đầu ra
+- Ảnh hưởng:
+  - làm chậm tốc độ ở giai đoạn đầu
 - Đã cải thiện bằng cách:
-  - align sớm hơn về scope
-  - bám priorities
-  - cân bằng giữa quality và delivery
-- Vẫn giữ technical standards, nhưng thực tế hơn với business need
+  - nhìn kỹ hơn vào priority
+  - nhìn vào mức độ quan trọng của task
+- Vẫn giữ chất lượng, nhưng cân bằng tốt hơn giữa speed và quality
