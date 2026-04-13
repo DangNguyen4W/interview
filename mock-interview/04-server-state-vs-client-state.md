@@ -36,15 +36,13 @@ What was weak:
 ## Strong Sample Answer
 
 ```text
-I separated state by source of truth.
+In that project, the source of truth for transaction status and asset balance was always the server.
 
-For me, server state is data that comes from the backend and can change outside the current screen or even outside the current device. In this project, examples were wallet balance, transaction list, package status, and investment data.
+I treated TanStack Query cache as a synchronized local copy for rendering, not as the final truth. I also treated Ably realtime events as signals that something changed, not as the final state itself.
 
-Client state is local UI state that exists only to support user interaction on the current client. Examples were modal open state, selected tab, form input, filter values, and some temporary UI flow state.
+I chose that boundary because in a fintech product, balance and transaction data are very sensitive. If the frontend trusts cache or optimistic updates too much, the UI can show the wrong balance or the wrong transaction status even for a short time, and that is already a user trust and business correctness problem.
 
-I used TanStack Query for server state because it gave me caching, invalidation, background refetch, and better control for async data that depends on the server. I used Zustand for client state because it was simple, lightweight, and good for local shared state without mixing it into server data flow.
-
-I chose this boundary because these two state types have different behavior. Server state needs sync, refetch, and freshness control. Client state needs fast local updates and simple ownership. If we mix them together, the code becomes harder to reason about, and it is easier to create stale data bugs or unnecessary rerenders.
+So the rule was simple: the server confirms the real state, the cache helps render and refetch, and realtime events help trigger reconciliation.
 ```
 
 ## Why This Answer Is Better

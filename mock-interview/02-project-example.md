@@ -28,17 +28,15 @@ The correct mental model is:
 ## Strong Sample Answer
 
 ```text
-Sure. I will use my crypto investment platform project as an example.
+One of my main projects was a crypto investment platform where users could invest and manage their assets through flows like deposit, withdrawal, transfer, and swap.
 
-The product was a fintech web app for investment, wallet balance, deposit, withdrawal, transfer, and swap. It also had package purchase and profit tracking features.
+In that project, I was responsible for setting up the frontend codebase, defining the frontend structure and data flow, and building the core investment flows.
 
-My role was the primary frontend engineer. I was responsible for frontend architecture, state design, and feature delivery from start to finish. I worked closely with the backend team and BA to turn business rules into UI flows.
+One of the main technical challenges was keeping transaction status and asset balances consistent on the UI. In this kind of product, transaction updates are asynchronous and a single action can affect multiple parts of the interface at the same time.
 
-The main technical challenge was data correctness. This was a financial product, so wrong balance or wrong transaction status was a serious problem. We also had realtime updates, so the UI had to stay correct across sessions and after user actions.
+My approach was to treat the server as the source of truth for money-related data. I used Ably over WebSocket for realtime transaction events, updated the visible transaction state, and then invalidated related queries like transaction history and asset balances through TanStack Query so the UI could reconcile with fresh server data.
 
-My key decisions were about state boundaries and update strategy. I used TanStack Query for server state, Zustand for client state, and I kept balance-related data server-authoritative. I did not use optimistic updates for critical money flows, because fast UI is less important than correct UI in this case. I also designed strict query invalidation rules after deposit, withdrawal, transfer, and swap actions.
-
-The result was a more stable investment flow and better consistency for wallet and transaction data.
+That gave us a more reliable realtime flow and reduced cases where transaction status and balances became temporarily inconsistent on the frontend.
 ```
 
 ## Why This Answer Is Better
@@ -47,6 +45,7 @@ The result was a more stable investment flow and better consistency for wallet a
 - It shows system thinking.
 - It clearly names your decisions.
 - It shows business risk awareness.
+- It explains why the problem was hard, not just which tools were used.
 
 ## Key Points To Remember
 

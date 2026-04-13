@@ -61,3 +61,4 @@ This bug reminded me that in realtime systems, event type is not enough. You nee
 - In realtime systems, identity matching is critical.
 - Similar events must not update the wrong entity.
 - In financial systems, even a short wrong state is serious.
+- Keep notification semantics narrow: confirm transaction completion first, then let balance refresh separately with an explicit updating state.

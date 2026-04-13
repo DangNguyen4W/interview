@@ -145,3 +145,17 @@ body {
     @apply font-sans;
   }
 }
+
+@layer utilities {
+  pre,
+  code,
+  p,
+  li {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre {
+    white-space: pre-wrap;
+  }
+}

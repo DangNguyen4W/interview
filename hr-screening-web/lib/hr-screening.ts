@@ -92,10 +92,21 @@ function parseNoteItems(section = ""): NoteItem[] {
     .filter((item): item is NoteItem => item !== null);
 }
 
+function normalizeSectionText(section = "") {
+  const trimmed = section.trim();
+  const fencedBlockMatch = trimmed.match(/^```[a-zA-Z0-9_-]*\n([\s\S]*?)\n```$/);
+
+  if (fencedBlockMatch) {
+    return fencedBlockMatch[1].trim();
+  }
+
+  return trimmed;
+}
+
 function pickSection(sections: Record<string, string>, candidates: string[]) {
   for (const key of candidates) {
     if (sections[key]) {
-      return sections[key];
+      return normalizeSectionText(sections[key]);
     }
   }
 
